@@ -1,0 +1,117 @@
+@import '../../styles/variables';
+
+.footer {
+  background: var(--wine-dark);
+  color: var(--wine-cream);
+  padding: var(--spacing-16) 0 var(--spacing-8);
+
+  &__content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-10);
+    margin-bottom: var(--spacing-12);
+  }
+
+  &__section {
+    h3 {
+      font-size: 1rem;
+      margin-bottom: var(--spacing-4);
+      color: var(--wine-gold);
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      li {
+        margin-bottom: var(--spacing-2);
+      }
+
+      a {
+        color: var(--wine-cream);
+        transition: color var(--transition-base);
+
+        &:hover {
+          color: var(--wine-gold);
+        }
+      }
+    }
+  }
+
+  &__logo {
+    h2 {
+      font-size: 2rem;
+      color: var(--wine-gold);
+      margin-bottom: 0;
+    }
+
+    p {
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: -0.25rem;
+    }
+  }
+
+  &__copyright {
+    margin-top: var(--spacing-4);
+    font-size: 0.875rem;
+    opacity: 0.7;
+  }
+
+  &__newsletter {
+    display: flex;
+    margin-top: var(--spacing-3);
+    margin-bottom: var(--spacing-4);
+
+    input {
+      flex: 1;
+      padding: var(--spacing-2) var(--spacing-3);
+      background: transparent;
+      border: 1px solid var(--wine-cream);
+      color: white;
+
+      &::placeholder {
+        color: rgba(243, 233, 213, 0.5);
+      }
+    }
+
+    button {
+      padding: var(--spacing-2) var(--spacing-4);
+      background: var(--wine-gold);
+      border: none;
+      color: var(--wine-dark);
+      font-weight: bold;
+    }
+  }
+
+  &__social {
+    display: flex;
+    gap: var(--spacing-3);
+
+    a {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--wine-cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-base);
+
+      &:hover {
+        background: var(--wine-gold);
+        color: var(--wine-dark);
+        border-color: var(--wine-gold);
+      }
+    }
+  }
+
+  &__bottom {
+    text-align: center;
+    padding-top: var(--spacing-8);
+    border-top: 1px solid rgba(243, 233, 213, 0.2);
+    font-size: 0.875rem;
+    opacity: 0.7;
+  }
+}

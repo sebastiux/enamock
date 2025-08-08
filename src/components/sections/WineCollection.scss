@@ -1,0 +1,189 @@
+@import '../../styles/variables';
+
+.wine-collection {
+  background: var(--wine-white);
+
+  &__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+.wine-item {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: var(--wine-burgundy);
+  color: var(--wine-cream);
+  overflow: hidden;
+
+  @include breakpoint('md') {
+    grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+  }
+
+  &:nth-child(even) {
+    background: #536451; // Using 818's green color
+
+    @include breakpoint('md') {
+      .wine-item__image {
+        order: 2;
+      }
+      .wine-item__content {
+        order: 1;
+      }
+    }
+  }
+
+  &__image {
+    position: relative;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+
+    @include breakpoint('md') {
+      min-height: auto;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__content {
+    padding: var(--spacing-8) var(--spacing-6);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    @include breakpoint('md') {
+      padding: var(--spacing-12) 10%;
+    }
+  }
+
+  &__name {
+    text-align: center;
+    border-bottom: 1px solid var(--wine-cream);
+    padding-bottom: var(--spacing-4);
+    margin-bottom: var(--spacing-8);
+    font-size: clamp(2rem, 4vw, 3rem);
+
+    @include breakpoint('md') {
+      text-align: left;
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: var(--spacing-6);
+    }
+  }
+
+  &__features {
+    margin-bottom: var(--spacing-8);
+  }
+}
+
+.feature-row {
+  display: block;
+  margin-bottom: var(--spacing-4);
+
+  @include breakpoint('md') {
+    display: flex;
+    padding: var(--spacing-3) 0;
+    
+    &:not(:last-child) {
+      border-bottom: 1px solid rgba(243, 233, 213, 0.2);
+    }
+  }
+
+  .feature-label {
+    display: block;
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #DFF5AD; // Light green from 818
+    font-size: 0.875rem;
+    margin-bottom: var(--spacing-2);
+
+    @include breakpoint('md') {
+      min-width: 180px;
+      margin-bottom: 0;
+      padding-right: var(--spacing-6);
+      border-right: 1px solid var(--wine-cream);
+      margin-right: var(--spacing-6);
+    }
+  }
+
+  .feature-value {
+    display: block;
+    font-size: 1rem;
+    line-height: 1.6;
+    opacity: 0.9;
+  }
+}
+
+.wine-item__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  margin-top: var(--spacing-6);
+
+  @include breakpoint('sm') {
+    flex-direction: row;
+  }
+}
+
+.btn {
+  padding: var(--spacing-3) var(--spacing-6);
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.875rem;
+  border: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+
+  &--primary {
+    background: var(--wine-cream);
+    color: var(--wine-burgundy);
+    border-color: var(--wine-cream);
+
+    .wine-item:nth-child(even) & {
+      color: #536451;
+    }
+
+    &:hover {
+      background: transparent;
+      color: var(--wine-cream);
+    }
+  }
+
+  &--outline {
+    border-color: var(--wine-cream);
+    color: var(--wine-cream);
+
+    &:hover {
+      background: var(--wine-cream);
+      color: var(--wine-burgundy);
+
+      .wine-item:nth-child(even) & {
+        color: #536451;
+      }
+    }
+  }
+
+  svg {
+    transition: transform var(--transition-base);
+  }
+
+  &:hover svg {
+    transform: translateX(4px);
+  }
+}

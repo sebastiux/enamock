@@ -1,0 +1,53 @@
+// Wine theme colors
+:root {
+  --wine-burgundy: #722f37;
+  --wine-merlot: #8b0000;
+  --wine-rose: #f4c2c2;
+  --wine-champagne: #f7e7ce;
+  --wine-white: #faf7ef;
+  --wine-dark: #1a1a1a;
+  --wine-gold: #d4af37;
+  --wine-cream: #f3e9d5;
+  
+  // Typography
+  --font-heading: 'Futura', 'Arial Black', sans-serif;
+  --font-body: 'Caslon', 'Georgia', serif;
+  
+  // Spacing (from 818)
+  --spacing-0-5: 0.125rem;
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem;
+  --spacing-24: 6rem;
+  
+  // Container
+  --container-max-width: 1540px;
+  --container-gutter: var(--spacing-5);
+  
+  // Transitions
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.8s ease;
+}
+
+// Breakpoints
+$breakpoints: (
+  'sm': 700px,
+  'md': 1000px,
+  'lg': 1150px,
+  'xl': 1400px
+);
+
+// Mixins
+@mixin breakpoint($size) {
+  @media screen and (min-width: map-get($breakpoints, $size)) {
+    @content;
+  }
+}
